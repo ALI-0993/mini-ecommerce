@@ -1,12 +1,13 @@
+import { cn } from '@/lib/cn';
 import type { Product } from '@/types/api';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ProductCard } from './product-card';
 
 const gridClass = 'grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 sm:gap-x-6 xl:grid-cols-4';
 
-export function ProductGrid({ products }: { products: Product[] }) {
+export function ProductGrid({ products, className }: { products: Product[]; className?: string }) {
   return (
-    <ul className={gridClass}>
+    <ul className={cn(gridClass, className)}>
       {products.map((product) => (
         <li key={product.id}>
           <ProductCard product={product} />
