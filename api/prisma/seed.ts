@@ -2,6 +2,8 @@ import 'dotenv/config';
 import bcrypt from 'bcryptjs';
 import { PrismaClient, ProductStatus } from '@prisma/client';
 
+import { UNSPLASH_PHOTOS, unsplash } from './product-images';
+
 const prisma = new PrismaClient();
 
 const slugify = (s: string) =>
@@ -97,7 +99,9 @@ async function main() {
           stock,
           status,
           categoryId: category.id,
-          images: [1, 2, 3].map((n) => `https://picsum.photos/seed/${slug}-${n}/800/800`),
+          images: UNSPLASH_PHOTOS[slug]
+            ? [unsplash(UNSPLASH_PHOTOS[slug])]
+            : [1, 2, 3].map((n) => `https://picsum.photos/seed/${slug}-${n}/800/800`),
           createdAt: new Date(Date.now() - index++ * 60 * 60 * 1000), // staggered for "newest" sort
         },
       });

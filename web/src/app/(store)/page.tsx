@@ -60,6 +60,19 @@ const PERKS = [
   },
 ];
 
+const CATEGORY_IMAGES: Record<string, string> = {
+  audio:
+    "https://images.unsplash.com/photo-1590409494400-5b9406304123?auto=format&fit=crop&w=600&h=800&q=80",
+  bags:
+    "https://images.unsplash.com/photo-1597633125184-9fd7e54f0ff7?auto=format&fit=crop&w=600&h=800&q=80",
+  "home-and-living":
+    "https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=600&h=800&q=80",
+  wearables:
+    "https://images.unsplash.com/photo-1551480634-4263800a3868?auto=format&fit=crop&w=600&h=800&q=80",
+  accessories:
+    "https://images.unsplash.com/photo-1596207891316-23851be3cc20?auto=format&fit=crop&w=600&h=800&q=80",
+};
+
 export default async function HomePage() {
   await connection(); // render per request, not at build time → builds don't depend on the API being up
   const { newArrivals, categories } = await getHomeData();
@@ -95,7 +108,7 @@ export default async function HomePage() {
           </div>
           <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-stone-200 md:aspect-[4/5]">
             <Image
-              src="https://picsum.photos/seed/nook-hero/1000/1250"
+              src="https://images.unsplash.com/photo-1586880244406-556ebe35f282?auto=format&fit=crop&w=1000&q=80"
               alt=""
               fill
               sizes="(min-width: 768px) 50vw, 100vw"
@@ -121,7 +134,10 @@ export default async function HomePage() {
                   className="group relative block aspect-[3/4] overflow-hidden rounded-2xl bg-stone-200"
                 >
                   <Image
-                    src={`https://picsum.photos/seed/category-${c.slug}/600/800`}
+                    src={
+                      CATEGORY_IMAGES[c.slug] ??
+                      `https://picsum.photos/seed/category-${c.slug}/600/800`
+                    }
                     alt=""
                     fill
                     sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 50vw"
