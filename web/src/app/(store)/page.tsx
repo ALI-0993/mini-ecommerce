@@ -1,27 +1,44 @@
-import Image from 'next/image';
-import Link from 'next/link';
-import { ArrowRight, RotateCcw, ShieldCheck, Truck } from 'lucide-react';
-import { apiRequest } from '@/lib/api-client';
-import type { Category, Product } from '@/types/api';
-import { Container } from '@/components/ui/container';
-import { buttonStyles } from '@/components/ui/button';
-import { ProductGrid } from '@/features/products/components/product-grid';
+import { connection } from 'next/server';
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, RotateCcw, ShieldCheck, Truck } from "lucide-react";
+import { apiRequest } from "@/lib/api-client";
+import type { Category, Product } from "@/types/api";
+import { Container } from "@/components/ui/container";
+import { buttonStyles } from "@/components/ui/button";
+import { ProductGrid } from "@/features/products/components/product-grid";
 
 // Server Component: data is fetched on the server and cached for 60s (ISR-style),
 // so the home page is fast and fully crawlable without client-side JS
 async function getHomeData() {
   const [products, categories] = await Promise.all([
-    apiRequest<Product[]>('/products', { query: { sort: 'newest', limit: 8 }, revalidate: 60 }),
-    apiRequest<Category[]>('/categories', { revalidate: 300 }),
+    apiRequest<Product[]>("/products", {
+      query: { sort: "newest", limit: 6 },
+      revalidate: 60,
+    }),
+    apiRequest<Category[]>("/categories", { revalidate: 300 }),
   ]);
   return { newArrivals: products.data, categories: categories.data };
 }
 
-function SectionHeader({ title, href, linkLabel }: { title: string; href: string; linkLabel: string }) {
+function SectionHeader({
+  title,
+  href,
+  linkLabel,
+}: {
+  title: string;
+  href: string;
+  linkLabel: string;
+}) {
   return (
     <div className="flex items-end justify-between gap-4">
-      <h2 className="font-display text-3xl tracking-tight text-stone-900 sm:text-4xl">{title}</h2>
-      <Link href={href} className="group inline-flex shrink-0 items-center gap-1 text-sm font-medium text-brand-700 hover:text-brand-800">
+      <h2 className="font-display text-3xl tracking-tight text-stone-900 sm:text-4xl">
+        {title}
+      </h2>
+      <Link
+        href={href}
+        className="group inline-flex shrink-0 items-center gap-1 text-sm font-medium text-brand-700 hover:text-brand-800"
+      >
         {linkLabel}
         <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
       </Link>
@@ -30,12 +47,21 @@ function SectionHeader({ title, href, linkLabel }: { title: string; href: string
 }
 
 const PERKS = [
-  { icon: Truck, title: 'Free delivery', text: 'On orders over ₹2,000' },
-  { icon: RotateCcw, title: '7-day returns', text: 'Changed your mind? No problem' },
-  { icon: ShieldCheck, title: 'Secure checkout', text: 'Your details stay private' },
+  { icon: Truck, title: "Free delivery", text: "On every order" },
+  {
+    icon: RotateCcw,
+    title: "7-day returns",
+    text: "Changed your mind? No problem",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Secure checkout",
+    text: "Your details stay private",
+  },
 ];
 
 export default async function HomePage() {
+  await connection(); // render per request, not at build time → builds don't depend on the API being up
   const { newArrivals, categories } = await getHomeData();
 
   return (
@@ -44,25 +70,37 @@ export default async function HomePage() {
       <section className="border-b border-stone-200/70">
         <Container className="grid items-center gap-10 py-12 md:grid-cols-2 md:py-20 lg:gap-16">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-700">New season essentials</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-700">
+              New season essentials
+            </p>
             <h1 className="mt-4 font-display text-5xl leading-[1.05] tracking-tight text-stone-900 lg:text-7xl">
               Everyday goods, thoughtfully made.
             </h1>
             <p className="mt-6 max-w-md text-base text-stone-600 sm:text-lg">
-              Audio, wearables, bags and home pieces designed to be used daily and kept for years.
+              Audio, wearables, bags and home pieces designed to be used daily
+              and kept for years.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/products" className={buttonStyles({ size: 'lg' })}>
+              <Link href="/products" className={buttonStyles({ size: "lg" })}>
                 Shop all products
                 <ArrowRight className="size-4" />
               </Link>
-              <Link href="/products?category=audio" className={buttonStyles({ variant: 'secondary', size: 'lg' })}>
+              <Link
+                href="/products?category=audio"
+                className={buttonStyles({ variant: "secondary", size: "lg" })}
+              >
                 Explore audio
               </Link>
             </div>
           </div>
           <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-stone-200 md:aspect-[4/5]">
-            <Image src="https://picsum.photos/seed/nook-hero/1000/1250" alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+            <Image
+              src="https://picsum.photos/seed/nook-hero/1000/1250"
+              alt=""
+              fill
+              sizes="(min-width: 768px) 50vw, 100vw"
+              className="object-cover"
+            />
           </div>
         </Container>
       </section>
@@ -70,11 +108,18 @@ export default async function HomePage() {
       {/* Categories */}
       <section>
         <Container className="py-16 sm:py-20">
-          <SectionHeader title="Shop by category" href="/products" linkLabel="View all" />
+          <SectionHeader
+            title="Shop by category"
+            href="/products"
+            linkLabel="View all"
+          />
           <ul className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
             {categories.map((c) => (
               <li key={c.id}>
-                <Link href={`/products?category=${c.slug}`} className="group relative block aspect-[3/4] overflow-hidden rounded-2xl bg-stone-200">
+                <Link
+                  href={`/products?category=${c.slug}`}
+                  className="group relative block aspect-[3/4] overflow-hidden rounded-2xl bg-stone-200"
+                >
                   <Image
                     src={`https://picsum.photos/seed/category-${c.slug}/600/800`}
                     alt=""
@@ -85,7 +130,9 @@ export default async function HomePage() {
                   <div className="absolute inset-0 bg-linear-to-t from-stone-950/75 via-stone-950/10 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 p-4 text-white">
                     <p className="font-display text-xl">{c.name}</p>
-                    <p className="text-xs text-white/80">{c._count?.products ?? 0} products</p>
+                    <p className="text-xs text-white/80">
+                      {c._count?.products ?? 0} products
+                    </p>
                   </div>
                 </Link>
               </li>
@@ -97,9 +144,13 @@ export default async function HomePage() {
       {/* New arrivals */}
       <section>
         <Container className="pb-16 sm:pb-20">
-          <SectionHeader title="New arrivals" href="/products?sort=newest" linkLabel="Shop new" />
+          <SectionHeader
+            title="New arrivals"
+            href="/products?sort=newest"
+            linkLabel="Shop new"
+          />
           <div className="mt-8">
-            <ProductGrid products={newArrivals} />
+            <ProductGrid products={newArrivals} className="xl:grid-cols-3" />
           </div>
         </Container>
       </section>
@@ -108,8 +159,8 @@ export default async function HomePage() {
       <section className="border-t border-stone-200/70 bg-white">
         <Container className="grid gap-8 py-12 sm:grid-cols-3">
           {PERKS.map(({ icon: Icon, title, text }) => (
-            <div key={title} className="flex items-start gap-4">
-              <div className="rounded-full bg-brand-50 p-3 text-brand-700">
+            <div key={title} className="flex items-center justify-center gap-4">
+              <div className="shrink-0 rounded-full bg-brand-50 p-3 text-brand-700">
                 <Icon className="size-5" />
               </div>
               <div>
