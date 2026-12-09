@@ -66,7 +66,11 @@ export async function apiRequest<T>(path: string, options: RequestOptions = {}):
 
   if (!res.ok || !json || !json.success) {
     const err = json && !json.success ? json.error : undefined;
-    if (res.status === 401 && options.auth) tokenStorage.clear();
+    if (res.status === 401 && options.auth) {
+      tokenStorage.clear();
+      // Tell the admin layout the session expired (e.g. token hit its 1-day expiry)
+      if (typeof window !== 'undefined') window.dispatchEvent(new Event('admin:unauthorized'));
+    }
     throw new ApiError(res.status, err?.code ?? 'UNKNOWN_ERROR', err?.message ?? 'Something went wrong', err?.details);
   }
 
