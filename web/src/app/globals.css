@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+}
+
+@theme {
+  --color-brand-50: #f2f6f3;
+  --color-brand-100: #e1ebe4;
+  --color-brand-200: #c3d6c9;
+  --color-brand-500: #4a7a5f;
+  --color-brand-600: #3a6550;
+  --color-brand-700: #2f5242;
+  --color-brand-800: #263f34;
+  --color-brand-900: #1b2d25;
+}
+
+@layer base {
+  body {
+    @apply bg-stone-50 text-stone-900 antialiased;
+  }
+  ::selection {
+    @apply bg-brand-200 text-brand-900;
+  }
+}
