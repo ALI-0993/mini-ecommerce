@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useSyncExternalStore, type ReactNode } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -23,7 +23,9 @@ const NAV = [
   { href: '/', label: 'View store', icon: Store },
 ];
 
-type SignOutReason = 'logout' | 'expired' | 'missing';
+const subscribeNoop = () => () => {};
+
+type SignOutReason ='logout' | 'expired' | 'missing';
 
 export function AdminShell({ children }: { children: ReactNode }) {
   const router = useRouter();
@@ -33,8 +35,12 @@ export function AdminShell({ children }: { children: ReactNode }) {
   const navOpen = useAppSelector((s) => s.ui.mobileMenuOpen);
 
   // undefined = not checked yet (localStorage only exists after mount)
-  const [token, setToken] = useState<string | null | undefined>(undefined);
-  useEffect(() => setToken(tokenStorage.get()), []);
+  // Server snapshot is undefined; the browser reads localStorage after hydration
+  const token = useSyncExternalStore<string | null | undefined>(
+    subscribeNoop,
+    tokenStorage.get,
+    () => undefined,
+  );
 
   // The token is only trusted after the API confirms it via /auth/me
   const me = useQuery({ ...adminMeQuery(), enabled: !!token });
