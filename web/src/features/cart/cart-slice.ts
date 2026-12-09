@@ -49,10 +49,22 @@ const cartSlice = createSlice({
       state.items = action.payload;
       state.hydrated = true;
     },
+        // Used when checkout reports that stock changed: clamp quantity or drop the item
+    syncStock(state, action: PayloadAction<{ productId: string; stock: number }>) {
+      const { productId, stock } = action.payload;
+      if (stock <= 0) {
+        state.items = state.items.filter((i) => i.productId !== productId);
+        return;
+      }
+      const item = state.items.find((i) => i.productId === productId);
+      if (!item) return;
+      item.stock = stock;
+      item.quantity = Math.min(item.quantity, maxFor(stock));
+    },
   },
 });
 
-export const { addToCart, updateQuantity, removeFromCart, clearCart, hydrateCart } = cartSlice.actions;
+export const { addToCart, updateQuantity, removeFromCart, clearCart, hydrateCart, syncStock } = cartSlice.actions;
 export const cartReducer = cartSlice.reducer;
 
 export const selectCartItems = (s: RootState) => s.cart.items;
