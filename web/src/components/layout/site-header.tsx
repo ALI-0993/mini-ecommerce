@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { Menu, ShoppingBag } from 'lucide-react';
+import { Menu, ShoppingBag, UserRound } from 'lucide-react';
 import { Container } from '@/components/ui/container';
 import { Button } from '@/components/ui/button';
 import { Drawer } from '@/components/ui/drawer';
@@ -44,6 +44,15 @@ export function SiteHeader() {
           ))}
         </nav>
 
+        <div className="flex items-center gap-1">
+        <Link
+          href="/admin/login"
+          aria-label="Admin sign in"
+          className="inline-flex h-10 items-center gap-2 rounded-full px-2.5 text-sm font-medium text-stone-600 transition-colors hover:bg-stone-100 hover:text-stone-900 sm:px-3"
+        >
+          <UserRound className="size-5" />
+          <span className="hidden sm:inline">Sign in</span>
+        </Link>
         <Link
           href="/cart"
           aria-label={hydrated ? `Cart, ${count} item${count === 1 ? '' : 's'}` : 'Cart'}
@@ -56,12 +65,13 @@ export function SiteHeader() {
             </span>
           )}
         </Link>
+        </div>
       </Container>
 
       <Drawer open={menuOpen} onClose={closeMenu} title="Menu" side="left">
         <nav aria-label="Mobile">
           <ul className="space-y-1">
-            {[...NAV_LINKS, { href: '/cart', label: hydrated && count > 0 ? `Cart (${count})` : 'Cart' }].map((link) => (
+            {[...NAV_LINKS, { href: '/cart', label: hydrated && count > 0 ? `Cart (${count})` : 'Cart' }, { href: '/admin/login', label: 'Admin sign in' }].map((link) => (
               <li key={link.href}>
                 <Link href={link.href} onClick={closeMenu} className="block rounded-xl px-3 py-3 text-base font-medium text-stone-800 hover:bg-stone-100">
                   {link.label}

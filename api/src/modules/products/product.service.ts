@@ -67,11 +67,13 @@ async function assertCategoryExists(categoryId: string) {
 
 async function generateUniqueSlug(name: string) {
   const base = slugify(name) || 'product';
+  // One query for every slug sharing the prefix, then pick the first free one in memory
+  const taken = new Set(
+    (await prisma.product.findMany({ where: { slug: { startsWith: base } }, select: { slug: true } })).map((p) => p.slug),
+  );
   let slug = base;
   let n = 2;
-  while (await prisma.product.findUnique({ where: { slug }, select: { id: true } })) {
-    slug = `${base}-${n++}`;
-  }
+  while (taken.has(slug)) slug = `${base}-${n++}`;
   return slug;
 }
 

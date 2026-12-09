@@ -81,8 +81,8 @@ export default async function HomePage() {
     <>
       {/* Hero */}
       <section className="border-b border-stone-200/70">
-        <Container className="grid items-center gap-10 py-12 md:grid-cols-2 md:py-20 lg:gap-16">
-          <div>
+        <Container className="grid items-start gap-10 py-12 md:grid-cols-2 md:py-16 lg:gap-16">
+          <div className="md:pt-8 lg:pt-12">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-700">
               New season essentials
             </p>

@@ -27,6 +27,15 @@ const TABS: { value?: OrderStatus; label: string }[] = [
   { value: 'CANCELLED', label: 'Cancelled' },
 ];
 
+// Same hues as OrderStatusBadge tones, so the filter and the table read as one system
+const STATUS_DOT: Record<OrderStatus, string> = {
+  PENDING: 'bg-amber-500',
+  PAID: 'bg-sky-500',
+  SHIPPED: 'bg-brand-500',
+  DELIVERED: 'bg-emerald-500',
+  CANCELLED: 'bg-red-500',
+};
+
 export function AdminOrdersView() {
   const router = useRouter();
   const [params, setParams] = useState<AdminOrderParams>({ page: 1 });
@@ -99,24 +108,30 @@ export function AdminOrdersView() {
     <>
       <PageHeader title="Orders" description="Track orders and update their fulfilment status." />
 
-      <div className="-mx-1 mb-4 flex gap-2 overflow-x-auto px-1 pb-1">
-        {TABS.map((tab) => {
-          const active = params.status === tab.value;
-          return (
-            <button
-              key={tab.label}
-              type="button"
-              aria-pressed={active}
-              onClick={() => setParams((p) => ({ ...p, status: tab.value, page: 1 }))}
-              className={cn(
-                'shrink-0 rounded-full px-4 py-2 text-sm font-medium transition-colors',
-                active ? 'bg-stone-900 text-white' : 'bg-white text-stone-600 ring-1 ring-stone-200 hover:text-stone-900',
-              )}
-            >
-              {tab.label}
-            </button>
-          );
-        })}
+      <div className="mb-4 overflow-x-auto pb-1">
+        <div role="group" aria-label="Filter by status" className="inline-flex gap-1 rounded-full bg-stone-200/60 p-1">
+          {TABS.map((tab) => {
+            const active = params.status === tab.value;
+            return (
+              <button
+                key={tab.label}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setParams((p) => ({ ...p, status: tab.value, page: 1 }))}
+                className={cn(
+                  'inline-flex h-9 shrink-0 items-center gap-2 rounded-full px-4 text-sm font-medium transition-all',
+                  'focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500',
+                  active
+                    ? 'bg-white text-stone-900 shadow-sm ring-1 ring-stone-900/5'
+                    : 'text-stone-500 hover:bg-white/60 hover:text-stone-900',
+                )}
+              >
+                {tab.value && <span aria-hidden className={cn('size-2 rounded-full', STATUS_DOT[tab.value])} />}
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       <div className="mb-4">

@@ -14,6 +14,7 @@ import { Drawer } from '@/components/ui/drawer';
 import { EmptyState } from '@/components/ui/empty-state';
 import { ErrorState } from '@/components/ui/error-state';
 import { Pagination } from '@/components/ui/pagination';
+import { SelectMenu } from '@/components/ui/select-menu';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { setFilterDrawerOpen } from '@/store/ui-slice';
 import { formatPrice } from '@/lib/format';
@@ -107,16 +108,13 @@ export function ProductListing() {
                 <SlidersHorizontal className="size-4" />
                 Filters
               </Button>
-              <select
-                aria-label="Sort products"
+              <SelectMenu
+                label="Sort products"
                 value={filters.sort}
-                onChange={(e) => setFilters({ sort: e.target.value as SortOption })}
-                className="h-11 flex-1 cursor-pointer rounded-full border border-stone-300 bg-white px-4 text-sm focus:border-brand-600 focus:outline-none focus:ring-4 focus:ring-brand-500/15 sm:flex-none"
-              >
-                {SORT_OPTIONS.map((o) => (
-                  <option key={o.value} value={o.value}>{o.label}</option>
-                ))}
-              </select>
+                options={SORT_OPTIONS}
+                onChange={(sort: SortOption) => setFilters({ sort })}
+                className="flex-1 sm:w-56 sm:flex-none"
+              />
             </div>
           </div>
 
