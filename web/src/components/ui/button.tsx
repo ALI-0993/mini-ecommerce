@@ -22,7 +22,7 @@ type StyleProps = { variant?: keyof typeof variants; size?: keyof typeof sizes; 
 // Exported so links can look like buttons: <Link className={buttonStyles({ variant: 'brand' })}>
 export const buttonStyles = ({ variant = 'primary', size = 'md', fullWidth }: StyleProps = {}) =>
   cn(
-    'inline-flex items-center justify-center gap-2 rounded-full font-medium transition-colors',
+    'inline-flex items-center justify-center gap-2 rounded-full font-medium transition-[color,background-color,border-color,transform] duration-150 active:scale-[0.97]',
     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2',
     'disabled:pointer-events-none disabled:opacity-50',
     variants[variant],
