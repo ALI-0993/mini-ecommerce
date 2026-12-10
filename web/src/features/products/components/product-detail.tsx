@@ -41,7 +41,7 @@ export function ProductDetail({ slug }: { slug: string }) {
       <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
         <ImageGallery images={product.images} name={product.name} />
 
-        <div className="lg:py-4">
+        <div className="motion-rise lg:py-4">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-700">{product.category.name}</p>
           <h1 className="mt-3 font-display text-4xl leading-tight tracking-tight text-stone-900 sm:text-5xl">{product.name}</h1>
           <p className="mt-4 text-2xl font-semibold text-stone-900">{formatPrice(product.price)}</p>

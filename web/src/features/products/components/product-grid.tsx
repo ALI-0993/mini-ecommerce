@@ -9,7 +9,7 @@ export function ProductGrid({ products, className }: { products: Product[]; clas
   return (
     <ul className={cn(gridClass, className)}>
       {products.map((product) => (
-        <li key={product.id}>
+        <li key={product.id} className="motion-reveal">
           <ProductCard product={product} />
         </li>
       ))}

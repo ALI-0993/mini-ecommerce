@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { connection } from 'next/server';
 import Image from "next/image";
 import Link from "next/link";
@@ -60,6 +61,9 @@ const PERKS = [
   },
 ];
 
+// Stagger helper for the hero entrance (see .motion-rise in globals.css)
+const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as CSSProperties;
+
 const CATEGORY_IMAGES: Record<string, string> = {
   audio:
     "https://images.unsplash.com/photo-1590409494400-5b9406304123?auto=format&fit=crop&w=600&h=800&q=80",
@@ -83,17 +87,20 @@ export default async function HomePage() {
       <section className="border-b border-stone-200/70">
         <Container className="grid items-start gap-10 py-12 md:grid-cols-2 md:py-16 lg:gap-16">
           <div className="md:pt-8 lg:pt-12">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-700">
+            <p className="motion-rise text-xs font-semibold uppercase tracking-[0.2em] text-brand-700">
               New season essentials
             </p>
-            <h1 className="mt-4 font-display text-5xl leading-[1.05] tracking-tight text-stone-900 lg:text-7xl">
+            <h1
+              className="motion-rise mt-4 font-display text-5xl leading-[1.05] tracking-tight text-stone-900 lg:text-7xl"
+              style={delay(90)}
+            >
               Everyday goods, thoughtfully made.
             </h1>
-            <p className="mt-6 max-w-md text-base text-stone-600 sm:text-lg">
+            <p className="motion-rise mt-6 max-w-md text-base text-stone-600 sm:text-lg" style={delay(180)}>
               Audio, wearables, bags and home pieces designed to be used daily
               and kept for years.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="motion-rise mt-8 flex flex-wrap gap-3" style={delay(270)}>
               <Link href="/products" className={buttonStyles({ size: "lg" })}>
                 Shop all products
                 <ArrowRight className="size-4" />
@@ -108,11 +115,12 @@ export default async function HomePage() {
           </div>
           <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-stone-200 md:aspect-[4/5]">
             <Image
+              preload
               src="https://images.unsplash.com/photo-1586880244406-556ebe35f282?auto=format&fit=crop&w=1000&q=80"
               alt=""
               fill
               sizes="(min-width: 768px) 50vw, 100vw"
-              className="object-cover"
+              className="motion-settle object-cover"
             />
           </div>
         </Container>
@@ -128,10 +136,10 @@ export default async function HomePage() {
           />
           <ul className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
             {categories.map((c) => (
-              <li key={c.id}>
+              <li key={c.id} className="motion-reveal">
                 <Link
                   href={`/products?category=${c.slug}`}
-                  className="group relative block aspect-[3/4] overflow-hidden rounded-2xl bg-stone-200"
+                  className="group relative block aspect-[3/4] overflow-hidden rounded-2xl bg-stone-200 transition-shadow duration-300 hover:shadow-lg hover:shadow-stone-900/10"
                 >
                   <Image
                     src={
@@ -175,7 +183,7 @@ export default async function HomePage() {
       <section className="border-t border-stone-200/70 bg-white">
         <Container className="grid gap-8 py-12 sm:grid-cols-3">
           {PERKS.map(({ icon: Icon, title, text }) => (
-            <div key={title} className="flex items-center justify-center gap-4">
+            <div key={title} className="motion-reveal flex items-center justify-center gap-4">
               <div className="shrink-0 rounded-full bg-brand-50 p-3 text-brand-700">
                 <Icon className="size-5" />
               </div>

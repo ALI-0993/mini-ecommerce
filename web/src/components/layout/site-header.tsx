@@ -60,7 +60,8 @@ export function SiteHeader() {
         >
           <ShoppingBag className="size-5" />
           {hydrated && count > 0 && (
-            <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-700 px-1 text-[11px] font-semibold text-white">
+            // key={count} remounts the badge so it pops whenever the quantity changes
+            <span key={count} className="motion-pop absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-700 px-1 text-[11px] font-semibold text-white">
               {count > 99 ? '99+' : count}
             </span>
           )}
